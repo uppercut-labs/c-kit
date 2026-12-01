@@ -42,11 +42,9 @@ Everything below runs in PowerShell on Windows or Bash on macOS and Linux, excep
    gh release create <name>@<version> dist/<name>-<version>.tar.gz --title "<name> <version>" --notes "<what changed>"
    ```
 
-6. Refresh the kits catalog. The release is not finished until this pull request is open. After the tag is pushed and the registry upload is done (or queued), run this in a new folder, so the kit checkouts are fresh:
+6. Refresh the kits catalog. The release is not finished until this pull request is open. After the tag is pushed and the registry upload is done (or queued), clone the site repository that builds kits.uppercut-labs.com into a new folder, so the kit checkouts are fresh, and run this from its root:
 
    ```sh
-   git clone https://github.com/uppercut-labs/uppercut-labs-com.git
-   cd uppercut-labs-com
    npm ci
    git switch -c kits-catalog-<name>-<version>
    node --import tsx scripts/refresh-kits-catalog.ts --kits ../kits
